@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>My Portfolio</title>
+  <link rel="preload" href="styles.css" as="style" onload="this.onload=null;this.rel='stylesheet'">
+  <link rel="stylesheet" href="styles.css" media="print" onload="this.media='all'">
+  <link rel="preload" href="script.js" as="script">
+  <script src="script.js" defer></script>
+</head>
+
+<body>
+
+  <!-- Header -->
+  <header class="header">
+    <nav class="navbar" role="navigation" aria-label="Main Navigation">
+      <h1 class="logo">Eugene Kendrick</h1>
+      <button class="menu-toggle" id="menuToggle" aria-label="Toggle navigation menu" aria-expanded="false">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+      <ul class="nav-links" id="navLinks">
+        <li><a href="#about">About Me</a></li>
+        <li><a href="#projects">Projects</a></li>
+        <li><a href="#skills">Skills</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <!-- About Me -->
+  <section id="about" class="about" aria-labelledby="about-heading">
+    <h2 id="about-heading">About Me</h2>
+
+    <!-- Optional profile image pattern -->
+    <!-- <img src="your-photo.jpg" alt="Portrait of Your Name" class="profile-photo" /> -->
+
+    <p>
+      I’m a passionate video creator with a strong background in cinematic editing, 
+      storytelling, and helping people and communities communicate with clarity 
+      and impact.
+    </p>
+  </section>
+
+  <!-- Projects -->
+  <section id="projects" class="projects" aria-labelledby="projects-heading">
+    <h2 id="projects-heading">Projects</h2>
+
+    <!-- Filter Buttons -->
+    <div class="filter-buttons">
+      <button class="filter-btn active" data-filter="all" aria-pressed="true">All</button>
+      <button class="filter-btn" data-filter="web" aria-pressed="false">Web</button>
+      <button class="filter-btn" data-filter="mobile" aria-pressed="false">Mobile</button>
+      <button class="filter-btn" data-filter="design" aria-pressed="false">Design</button>
+    </div>
+
+    <div class="project-grid" id="projectGrid">
+
+      <article class="project-card" data-category="web" aria-labelledby="project1-title">
+        <div class="project-image-wrapper">
+          <img src="https://via.placeholder.com/300x200?text=Project+One" alt="Project One" class="project-image" loading="lazy" />
+          <div class="light-effect"></div>
+        </div>
+        <h3 id="project1-title">Project One</h3>
+        <span class="category-badge">Web</span>
+        <p>I love storytelling, and helping people and communities communicate with clarity and impact.”</p>
+        <a href="#" class="btn" aria-label="View details for Project One">View Project</a>
+      </article>
+
+      <article class="project-card" data-category="mobile" aria-labelledby="project2-title">
+        <div class="project-image-wrapper">
+          <img src="https://via.placeholder.com/300x200?text=Project+Two" alt="Project Two" class="project-image" loading="lazy" />
+          <div class="light-effect"></div>
+        </div>
+        <h3 id="project2-title">Project Two</h3>
+        <span class="category-badge">Mobile</span>
+        <p>I enjoy working on cars in my free time, learning new repair skills, and finding satisfaction in diagnosing and fixing mechanical problems using AI.</p>
+        <a href="#" class="btn" aria-label="View details for Project Two">View Project</a>
+      </article>
+
+      <article class="project-card" data-category="design" aria-labelledby="project3-title">
+        <div class="project-image-wrapper">
+          <img src="project-three.jpg" alt="Project Three" class="project-image" loading="lazy"/>
+          <div class="light-effect"></div>
+        </div>
+        <h3 id="project3-title">Project Three</h3>
+        <span class="category-badge">Design</span>
+        <p>I enjoy working on computers in my spare time, troubleshooting problems, upgrading parts, and keeping systems running smoothly.</p>
+        <a href="#" class="btn" aria-label="View details for Project Three">View Project</a>
+      </article>
+
+    </div>
+  </section>
+
+  <!-- Skills -->
+  <section id="skills" class="skills" aria-labelledby="skills-heading">
+    <h2 id="skills-heading">Skills</h2>
+
+    <ul class="skills-list">
+      <li>HTML & CSS</li>
+      <li>JavaScript</li>
+      <li>React</li>
+      <li>Node.js</li>
+      <li>UI/UX Design</li>
+    </ul>
+  </section>
+
+  <!-- Contact Form -->
+  <section id="contact" class="contact" aria-labelledby="contact-heading">
+    <h2 id="contact-heading">Contact Me</h2>
+
+    <form class="contact-form" id="contactForm" aria-describedby="contact-description" novalidate>
+      <p id="contact-description">Use the form below to send me a message.</p>
+
+      <div class="form-group">
+        <div class="label-wrapper">
+          <label for="name">Name <span class="required">*</span></label>
+          <span class="validation-icon" id="name-icon"></span>
+        </div>
+        <input 
+          type="text" 
+          id="name" 
+          name="name" 
+          required 
+          aria-required="true"
+          minlength="2"
+          maxlength="50"
+          placeholder="Your full name"
+        />
+        <span class="helper-text" id="name-helper">Enter your full name (2-50 characters)</span>
+        <span class="error-message" id="name-error"></span>
+      </div>
+
+      <div class="form-group">
+        <div class="label-wrapper">
+          <label for="email">Email <span class="required">*</span></label>
+          <span class="validation-icon" id="email-icon"></span>
+        </div>
+        <input 
+          type="email" 
+          id="email" 
+          name="email" 
+          required 
+          aria-required="true"
+          placeholder="your.email@example.com"
+        />
+        <span class="helper-text" id="email-helper">Enter a valid email address (e.g., user@example.com)</span>
+        <span class="error-message" id="email-error"></span>
+      </div>
+
+      <div class="form-group">
+        <div class="label-wrapper">
+          <label for="message">Message <span class="required">*</span></label>
+          <span class="validation-icon" id="message-icon"></span>
+        </div>
+        <textarea 
+          id="message" 
+          name="message" 
+          rows="5" 
+          required 
+          aria-required="true"
+          minlength="10"
+          maxlength="1000"
+          placeholder="Please write your message here (minimum 10 characters)..."
+        ></textarea>
+        <div class="message-info">
+          <span class="helper-text" id="message-helper">Describe your message in 10-1000 characters</span>
+          <span class="char-count"><span id="char-count">0</span>/1000</span>
+        </div>
+        <span class="error-message" id="message-error"></span>
+      </div>
+
+      <button type="submit" class="btn">Send Message</button>
+      <div class="success-message" id="successMessage"></div>
+    </form>
+  </section>
+
+</body>
+</html>
